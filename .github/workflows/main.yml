@@ -1,0 +1,20 @@
+name: Build Core90 VialRGB
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Install QMK
+        run: |
+          python3 -m pip install --user qmk
+          qmk setup -y -H .
+      - name: Compile Core90
+        run: qmk compile -kb core90 -km vial
+      - name: Upload UF2
+        uses: actions/upload-artifact@v4
+        with:
+          name: core90-vialrgb-firmware
+          path: "*.uf2"
