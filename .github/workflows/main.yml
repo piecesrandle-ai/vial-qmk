@@ -1,4 +1,4 @@
-name: Build Core90 VialRGB
+name: Build Adam0110 VialRGB
 on: [workflow_dispatch]
 jobs:
   build:
@@ -14,10 +14,10 @@ jobs:
         run: |
           python3 -m pip install qmk
           qmk setup -y -H .
-      - name: Compile Core90
-        run: qmk compile -kb core90 -km vial
+      - name: Compile Adam0110
+        run: qmk compile -kb adam0110 -km vial
       - name: Upload UF2
         uses: actions/upload-artifact@v4
         with:
-          name: core90-vialrgb-firmware
+          name: adam0110-vialrgb-firmware
           path: "*.uf2"
