@@ -2,14 +2,17 @@ name: Build Core90 VialRGB
 on: [workflow_dispatch]
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - name: Install QMK
         run: |
-          python3 -m pip install --user qmk
+          python3 -m pip install qmk
           qmk setup -y -H .
       - name: Compile Core90
         run: qmk compile -kb core90 -km vial
